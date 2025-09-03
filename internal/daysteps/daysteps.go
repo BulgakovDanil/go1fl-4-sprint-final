@@ -2,6 +2,7 @@ package daysteps
 
 import (
 	"fmt"
+	"log"
 	"strconv"
 	"strings"
 	"time"
@@ -59,7 +60,7 @@ func DayActionInfo(data string, weight, height float64) string {
 	step, times, err := parsePackage(data)
 	if err != nil {
 		//Если вызвать не удалось, выводим ошибку и возвращаем пустую строку
-		fmt.Println("ошибка парсинга данных:", err)
+		log.Println("ошибка парсинга данных:", err)
 		return ""
 	}
 
@@ -78,7 +79,7 @@ func DayActionInfo(data string, weight, height float64) string {
 	calories, err := spentcalories.WalkingSpentCalories(step, weight, height, times)
 	if err != nil {
 		//Если вызвать не удалось, выводим ошибку и возвращаем пустую строку
-		fmt.Println("ошибка расчета калорий:", err)
+		log.Println("ошибка расчета калорий:", err)
 		return ""
 	}
 

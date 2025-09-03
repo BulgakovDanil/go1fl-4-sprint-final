@@ -138,7 +138,7 @@ func TrainingInfo(data string, weight, height float64) (string, error) {
 	//Расчет средней скорости в км/ч
 	finalSpeed := meanSpeed(step, height, times)
 
-	return fmt.Sprintf("Тип тренировки: %s \nДлительность: %.2f ч. \nДистанция: %.2f км.\nСкорость: %.2f км/ч\nСожгли калорий: %.2f\n", activity, hours, finalDistace, finalSpeed, finalCalories), nil
+	return fmt.Sprintf("Тип тренировки: %s\nДлительность: %.2f ч.\nДистанция: %.2f км.\nСкорость: %.2f км/ч\nСожгли калорий: %.2f\n", activity, hours, finalDistace, finalSpeed, finalCalories), nil
 
 }
 
@@ -148,22 +148,22 @@ func RunningSpentCalories(steps int, weight, height float64, duration time.Durat
 	//Проверяем входные данные на корректность
 	if steps <= 0 {
 		//Проверяем что количество шагов больше нуля, иначе возвращаем ошибку
-		return 0.00, fmt.Errorf("количество шагов должно быть больше 0")
+		return 0, fmt.Errorf("количество шагов должно быть больше 0")
 	}
 
 	if weight <= 0 {
 		//Проверяем что вес больше нуля, иначе возвращаем ошибку
-		return 0.00, fmt.Errorf("вес должен быть больше 0")
+		return 0, fmt.Errorf("вес должен быть больше 0")
 	}
 
 	if height <= 0 {
 		//Проверяем что рост больше нуля, иначе возвращаем ошибку
-		return 0.00, fmt.Errorf("рост должен быть больше 0")
+		return 0, fmt.Errorf("рост должен быть больше 0")
 	}
 
 	if duration <= 0 {
 		//Проверяем что длительность бега больше 0, иначе возвращаем ошибку
-		return 0.00, fmt.Errorf("длительность бега должна быть больше 0")
+		return 0, fmt.Errorf("длительность бега должна быть больше 0")
 	}
 
 	//Рассчитываем среднюю скорость с помощью функции meanSpeed
